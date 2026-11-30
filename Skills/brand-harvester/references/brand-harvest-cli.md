@@ -92,16 +92,18 @@ Exit code `2` and status `incomplete` mean the bundle is diagnostic only and mus
    - Skips cleanly when no token is available.
 
 3. Basic HTML:
-   - Fetches source HTML with standard library tooling.
+   - Fetches source HTML with a public-IP-pinned connection, including each redirect.
    - Extracts title, meta tags, headings, links, images, stylesheets, colors, fonts, and CSS variables.
 
 4. Chrome DevTools:
-   - Uses local Chrome/Chromium directly through DevTools Protocol.
+   - Disabled for arbitrary domains. Set `FOLLOZE_BRAND_TRUSTED_BROWSER_HOSTS` to a comma-separated list of exact operator-trusted hosts to enable it. Include required asset hosts only after review. Chrome does not pin DNS at connection time.
+   - Uses local Chrome/Chromium directly through DevTools Protocol for allowlisted hosts.
    - Extracts computed colors, fonts, CSS variables, buttons, cards, sections, logos, proof links, CTA text, interaction patterns, and responsive metrics.
    - Captures desktop and mobile full-page screenshots.
 
 5. Manual screenshot intake:
    - Copies GoFullPage or other manual screenshots into the bundle when `--manual-screenshot` is supplied.
+   - Supply a manual screenshot for arbitrary domains so the visual gate can pass without browser network access.
 
 ## Board Builder Use
 

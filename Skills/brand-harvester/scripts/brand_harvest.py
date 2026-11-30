@@ -5,6 +5,7 @@ import argparse
 import base64
 import datetime as dt
 import html.parser
+import http.client
 import ipaddress
 import json
 import os
@@ -88,6 +89,21 @@ def _reject_ip(address: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
     )
 
 
+def resolve_public_address(hostname: str, port: int) -> str:
+    addresses: list[ipaddress.IPv4Address | ipaddress.IPv6Address] = []
+    try:
+        addresses.append(ipaddress.ip_address(hostname))
+    except ValueError:
+        try:
+            for info in socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM):
+                addresses.append(ipaddress.ip_address(info[4][0]))
+        except socket.gaierror as exc:
+            raise ValueError(f"brand source hostname could not be resolved: {hostname}") from exc
+    if not addresses or any(_reject_ip(address) for address in addresses):
+        raise ValueError("local, private, link-local, metadata, and reserved brand source addresses are not allowed")
+    return str(addresses[0])
+
+
 def validate_public_url(value: str, *, resolve_dns: bool = True) -> str:
     """Validate an HTTP(S) URL before any request or browser navigation."""
     parsed = urllib.parse.urlparse(value)
@@ -100,21 +116,44 @@ def validate_public_url(value: str, *, resolve_dns: bool = True) -> str:
         raise ValueError("brand source URL must not include credentials")
     if hostname == "localhost" or hostname.endswith(".localhost"):
         raise ValueError("local brand source URLs are not allowed")
-
-    addresses: set[ipaddress.IPv4Address | ipaddress.IPv6Address] = set()
-    try:
-        addresses.add(ipaddress.ip_address(hostname))
-    except ValueError:
-        if resolve_dns:
-            try:
-                for info in socket.getaddrinfo(hostname, parsed.port or 443, type=socket.SOCK_STREAM):
-                    addresses.add(ipaddress.ip_address(info[4][0]))
-            except socket.gaierror as exc:
-                raise ValueError(f"brand source hostname could not be resolved: {hostname}") from exc
-
-    if any(_reject_ip(address) for address in addresses):
-        raise ValueError("local, private, link-local, metadata, and reserved brand source addresses are not allowed")
+    default_port = 443 if parsed.scheme.lower() == "https" else 80
+    if parsed.port is not None and parsed.port != default_port:
+        raise ValueError("nonstandard brand source ports are not allowed")
+    if resolve_dns:
+        resolve_public_address(hostname, default_port)
+    else:
+        try:
+            literal = ipaddress.ip_address(hostname)
+        except ValueError:
+            pass
+        else:
+            if _reject_ip(literal):
+                raise ValueError("local, private, link-local, metadata, and reserved brand source addresses are not allowed")
     return value
+
+
+class PinnedHTTPConnection(http.client.HTTPConnection):
+    def connect(self) -> None:
+        if self._tunnel_host:
+            raise ValueError("HTTP proxies are not allowed for brand harvesting")
+        address = resolve_public_address(self.host.strip("[]"), self.port)
+        self.sock = socket.create_connection(
+            (address, self.port), timeout=self.timeout, source_address=self.source_address
+        )
+
+
+class PinnedHTTPSConnection(http.client.HTTPSConnection, PinnedHTTPConnection):
+    """HTTPSConnection wraps the pinned socket with the original host as TLS SNI."""
+
+
+class PinnedHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, request: urllib.request.Request) -> Any:
+        return self.do_open(PinnedHTTPConnection, request)
+
+
+class PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, request: urllib.request.Request) -> Any:
+        return self.do_open(PinnedHTTPSConnection, request, context=self._context)
 
 
 class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -123,9 +162,12 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
     def __init__(self, allowed_redirect_hosts: set[str] | None = None) -> None:
         super().__init__()
         self.allowed_redirect_hosts = {host.lower() for host in allowed_redirect_hosts or set()}
+        self.max_redirections = 5
 
     def redirect_request(self, req: urllib.request.Request, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> urllib.request.Request | None:
         validate_public_url(newurl, resolve_dns=True)
+        if urllib.parse.urlparse(req.full_url).scheme.lower() == "https" and urllib.parse.urlparse(newurl).scheme.lower() != "https":
+            raise ValueError("HTTPS brand source redirects must stay on HTTPS")
         redirect_host = (urllib.parse.urlparse(newurl).hostname or "").lower()
         if self.allowed_redirect_hosts and redirect_host not in self.allowed_redirect_hosts:
             raise ValueError("authenticated request redirect to a different host is not allowed")
@@ -139,10 +181,15 @@ def public_urlopen(
     allowed_redirect_hosts: set[str] | None = None,
 ) -> Any:
     validate_public_url(request.full_url, resolve_dns=True)
-    opener = urllib.request.build_opener(SafeRedirectHandler(allowed_redirect_hosts))
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        PinnedHTTPHandler(),
+        PinnedHTTPSHandler(),
+        SafeRedirectHandler(allowed_redirect_hosts),
+    )
     response = opener.open(request, timeout=timeout)
     try:
-        validate_public_url(response.geturl(), resolve_dns=True)
+        validate_public_url(response.geturl(), resolve_dns=False)
     except Exception:
         response.close()
         raise
@@ -768,9 +815,10 @@ HARVEST_JS = r"""
 
 
 class ChromeCDP:
-    def __init__(self, chrome_path: str, timeout: float = 20.0) -> None:
+    def __init__(self, chrome_path: str, timeout: float = 20.0, trusted_hosts: set[str] | None = None) -> None:
         self.chrome_path = chrome_path
         self.timeout = timeout
+        self.trusted_hosts = trusted_hosts or set()
         self.temp_dir: tempfile.TemporaryDirectory[str] | None = None
         self.proc: subprocess.Popen[bytes] | None = None
         self.ws: WebSocketClient | None = None
@@ -869,6 +917,8 @@ class ChromeCDP:
         try:
             if not allowed_non_network:
                 validate_public_url(url, resolve_dns=True)
+                if (urllib.parse.urlparse(url).hostname or "").lower() not in self.trusted_hosts:
+                    raise ValueError("browser host is not trusted")
             method = "Fetch.continueRequest"
             command_params = {"requestId": request_id}
         except (ValueError, OSError):
@@ -879,6 +929,8 @@ class ChromeCDP:
 
     def navigate(self, url: str, width: int, height: int, mobile: bool = False) -> None:
         validate_public_url(url, resolve_dns=True)
+        if (urllib.parse.urlparse(url).hostname or "").lower() not in self.trusted_hosts:
+            raise ValueError("browser host is not trusted")
         self.call(
             "Emulation.setDeviceMetricsOverride",
             {
@@ -951,6 +1003,14 @@ def devtools_harvest(
     capture: bool,
     max_screenshot_height: int,
 ) -> dict[str, Any]:
+    trusted_hosts = {
+        host.strip().lower() for host in
+        os.environ.get("FOLLOZE_BRAND_TRUSTED_BROWSER_HOSTS", "").split(",")
+        if host.strip()
+    }
+    source_host = (urllib.parse.urlparse(source_url).hostname or "").lower()
+    if source_host not in trusted_hosts:
+        return {"status": "skipped", "reason": "browser capture requires a trusted host allowlist"}
     chrome = find_chrome()
     if not chrome:
         return {"status": "skipped", "reason": "Chrome/Chromium executable not found"}
@@ -966,7 +1026,7 @@ def devtools_harvest(
         "errors": [],
     }
     try:
-        with ChromeCDP(chrome, timeout=timeout) as browser:
+        with ChromeCDP(chrome, timeout=timeout, trusted_hosts=trusted_hosts) as browser:
             browser.navigate(source_url, width=1440, height=1000, mobile=False)
             result["desktop"] = browser.evaluate(HARVEST_JS)
             if capture:
