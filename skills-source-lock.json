@@ -16,10 +16,10 @@
       "source_commit": "04d3482064a3ae8083af13ca4557dff515fc9ce1",
       "derivation": "Portable customer routing, fail-closed evidence, host-neutral paths, and public-network URL security applied.",
       "vendored_files": {
-        "Skills/brand-harvester/SKILL.md": "fceaad1ca1e6ea0943c2783dede8223bdffadb6dbef9b29742bbe504d078e2ff",
+        "Skills/brand-harvester/SKILL.md": "9ba0f3180daf87e8a5adf8b4a24a53e222831a1e2f22ea397ebf44749f2a0445",
         "Skills/brand-harvester/agents/openai.yaml": "4cae1f086b47f39a3b6e989e576f90cc10613e916d248d08eb064ba678219c52",
-        "Skills/brand-harvester/references/brand-harvest-cli.md": "af43990086d102f1f7da226e84e21c307d9701df97de55d5911f6355859e31fa",
-        "Skills/brand-harvester/scripts/brand_harvest.py": "9c20561947ad0d1e48ff8f52e07b7ec2896b591bf0bf28c3ddfe884f35745adb"
+        "Skills/brand-harvester/references/brand-harvest-cli.md": "799f9e0d047ef0f38c6d37b1b5eca17f79b675bc280568e9f91e70f78bbc979b",
+        "Skills/brand-harvester/scripts/brand_harvest.py": "b913321eff81a53ac1a36a7ec051ddb59209f24a022036a11f5676151a9b89f6"
       }
     },
     "demo-builder-public-quality-derivative": {
