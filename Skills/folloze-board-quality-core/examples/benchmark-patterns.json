@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "anonymized_design_lessons_not_live_receipts",
+  "patterns": [
+    {
+      "key": "layered-industry-recognition",
+      "motion": "industry",
+      "reuse": ["Independent industry messaging and account recognition", "Native name token with generic fallback", "Featured content connected to the message"],
+      "avoid": ["Copying historic field IDs", "Assuming every embedded video still plays", "Using domain rules as a substitute for industry data"]
+    },
+    {
+      "key": "customer-proof-journey",
+      "motion": "industry",
+      "reuse": ["Performance with named source context", "Industry value cards", "Leading customer resource", "Workflow visual and curated reading list"],
+      "avoid": ["Copying brand tokens across vendors", "Treating prospect logos as customer proof", "Requiring an identical section sequence for every board"]
+    }
+  ]
+}

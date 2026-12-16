@@ -10,10 +10,20 @@ Run these gates before local review and again before Folloze MCP save. Fix failu
 - No invented metrics, customers, logos, awards, analyst quotes, case studies, testimonials, product facts, speakers, dates, or outcomes.
 - Private notes may shape strategy but never become visible claims.
 
+### Final copy edit
+
+- Read the page in order, including headings, proof, and CTA labels. Check what the buyer should understand and what each control will do.
+- Make the smallest edit that helps the buyer. Cut generic setup, stock phrasing, and repetition. Use a supported buyer problem, outcome, or detail when generic copy gives the reader nothing to act on.
+- Preserve the visible brand's approved language and distinctive phrasing. Keep strong copy as written. Check revised claims against their sources for scope, qualifiers, conditions, attribution, timing, and measured results. “Up to three” still needs “up to.”
+- Read the rendered copy at desktop and mobile widths. Use concrete CTA labels that match the action, such as “Watch the recording” when the button opens a recording.
+
+Adapted from [Peter Yang’s No AI Slop editing instructions](https://github.com/petergyang/no-ai-slop/blob/000650b156983f5159695b441477f4e63b25dc85/skills/no-ai-slop/SKILL.md).
+
 ## Structure
 
 - The page does not default to a generic hero, three equal cards, final CTA, and footer unless the brand source supports that rhythm.
 - No cards inside cards, floating-card treatment for ordinary sections, fake browser chrome, fake phone frames, fake IDE frames, or decorative product shells.
+- A requested, source-grounded illustration follows [product illustrations](product-illustrations.md); its bounded visual treatment does not change the surrounding page rules or permit fabricated product capabilities.
 - Heroes, proof areas, tools, embeds, and section transitions do not clip at common desktop or mobile viewports.
 - Situation and solution content is compact and scannable.
 
@@ -36,6 +46,14 @@ Run these gates before local review and again before Folloze MCP save. Fix failu
 - Text, buttons, focus rings, muted copy, and interactive states have practical contrast.
 - Focus-visible, hover, active, disabled, and reduced-motion states exist where applicable.
 - Controls have usable names and keyboard behavior.
+
+## Visitor Overlays
+
+- The default is zero automatically opened visitor overlays. Do not add or retain chat, offer, promotional, AI-assistant, survey, or board-authored auto-open dialogs unless the board owner explicitly opts in.
+- Use current native organization, team, template, or board controls to suppress an integration. Do not rely on brittle CSS hiding, timing races, or an unverified script workaround.
+- Preserve required consent and verification controls.
+- In a fresh anonymous session, wait long enough to catch delayed experiences and confirm that no messenger, offer, chat widget, promotional overlay, or other auto-open dialog appears.
+- Verify the overlay-free state independently at desktop, `390` px mobile, and the narrowest supported mobile viewport.
 
 ## Tokens, Motion, And CSS
 
@@ -63,3 +81,4 @@ Run these gates before local review and again before Folloze MCP save. Fix failu
 - Existing board identifiers are preserved for updates unless the user explicitly requests a new board.
 - The user asked for save, publish, update, or push before any MCP write.
 - Local source, successful save, returned edit URL, public deployment, and anonymous verification are reported as separate states.
+- Overlay policy, native-setting readback when available, and anonymous overlay-free runtime verification are reported separately from save and publish state.

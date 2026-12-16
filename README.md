@@ -28,6 +28,7 @@ Native boards use `$folloze-native-one-to-few-campaign-page` for saved industry 
 | `brand-harvester` | Capture validated public brand and screenshot evidence for external brands. |
 | `folloze-brand-kit` | Ground Folloze-owned work in a purpose-built public-safe Folloze subset. |
 | `folloze-analytics-tracking` | Instrument CTAs and meaningful buyer interactions with the current Folloze MCP analytics contract. |
+| [`folloze-native-content-lightbox`](Skills/folloze-native-content-lightbox/SKILL.md) | Open a verified resource on its board and return the visitor to the selected card. |
 
 ### Builders
 
@@ -44,7 +45,7 @@ Native boards use `$folloze-native-one-to-few-campaign-page` for saved industry 
 
 ## Install Or Update
 
-Version 3.2.1 adds the portable native builder, synthetic rule/readback checks, and automatic native theme routing. Existing save and publish authority still applies.
+Version 3.3.0 adds a [native Lightbox example](Skills/folloze-native-content-lightbox/assets/item.fragment.html) and updates account planning, brand capture, content access and mobile checks. For a one-account board, start with the [microsite builder](Skills/Folloze-One-To-One-Microsite-Builder/SKILL.md). Saving a board and publishing it each require the corresponding authority.
 
 Clone or fast-forward a clean checkout, then run the same installer for Claude, Codex, or both:
 

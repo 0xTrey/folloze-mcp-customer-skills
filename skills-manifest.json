@@ -1,6 +1,6 @@
 {
   "repo": "folloze-mcp-customer-skills",
-  "bundle_version": "3.2.1",
+  "bundle_version": "3.3.0",
   "visibility": "public",
   "owner": "0xTrey",
   "purpose": "Customer-facing Folloze MCP skills for routing, strategy, brand fidelity, board building, QA, and safe publishing preflight.",
@@ -34,7 +34,8 @@
         "Folloze-Industry-Campaign-Page-Builder",
         "Folloze-Content-Magic-Builder",
         "folloze-roi-calculator-builder",
-        "folloze-native-one-to-few-campaign-page"
+        "folloze-native-one-to-few-campaign-page",
+        "folloze-native-content-lightbox"
       ],
       "routes_to": [
         "Folloze-One-To-One-Microsite-Builder",
@@ -203,6 +204,16 @@
         "folloze_brand": "folloze-brand-kit"
       },
       "summary": "Native industry messaging and independent account recognition"
+    },
+    {
+      "name": "folloze-native-content-lightbox",
+      "path": "Skills/folloze-native-content-lightbox",
+      "role": "component",
+      "status": "customer-facing",
+      "requires": [
+        "folloze-board-quality-core"
+      ],
+      "summary": "Connect existing board resources to native Lightbox and restore position and focus when a reader closes."
     }
   ],
   "excluded_internal_workflows": [

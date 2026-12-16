@@ -1,0 +1,77 @@
+<section data-fz-reader="https://boards.example.org/brief" aria-label="Reading">
+  <button type="button" data-fz-item="https://boards.example.org/brief/items/article" disabled>Read article</button>
+</section>
+<script>
+(() => {
+  const root = document.querySelector('[data-fz-reader]');
+  if (!root || root.dataset.readerReady) return;
+  const path = url => url.pathname.replace(/\/$/, '');
+  const parse = value => {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' && !url.username && !url.password &&
+          !url.search && !url.hash && !/%|\\/.test(value)) return url;
+    } catch {}
+    return null;
+  };
+  const board = parse(root.dataset.fzReader);
+  if (!board || location.origin !== board.origin || !path(board) || board.hostname.endsWith('.example.org')) return;
+  const base = path(board);
+  const key = 'fz-reader:' + base;
+  const onBoard = () => location.origin === board.origin && path(location) === base;
+  const route = url => {
+    const prefix = base + '/items/';
+    return url && url.origin === board.origin && path(url).startsWith(prefix)
+        && /^[A-Za-z0-9_-]+$/.test(path(url).slice(prefix.length));
+  };
+  if (!onBoard() && !route(location)) return;
+  root.dataset.readerReady = 'yes';
+  const buttons = Array.from(root.querySelectorAll('button[data-fz-item]'));
+  let memory;
+  try { memory = JSON.parse(sessionStorage.getItem(key)); } catch {}
+  function finish() {
+    if (!onBoard() || !memory) return;
+    const {index, top, time} = memory;
+    memory = null;
+    try { sessionStorage.removeItem(key); } catch {}
+    if (!Number.isInteger(index) || !buttons[index] || buttons[index].disabled ||
+        !Number.isFinite(top) || !Number.isFinite(time) || Date.now() - time > 1800000) return;
+    requestAnimationFrame(() => {
+      if (!onBoard() || !root.isConnected) return;
+      buttons[index].focus({preventScroll:true});
+      window.scrollTo({top: Math.max(0, top), behavior:'instant'});
+    });
+  }
+  buttons.forEach((button, index) => {
+    const item = parse(button.dataset.fzItem);
+    button.disabled = !route(item);
+    if (button.disabled) return;
+    button.addEventListener('click', () => {
+      if (!onBoard()) return;
+      memory = {index, top: window.scrollY, time: Date.now()};
+      try { sessionStorage.setItem(key, JSON.stringify(memory)); } catch {}
+      try {
+        if (typeof window.flzAnalytic === 'function')
+          window.flzAnalytic('content_open', {text:'Open item', area:'Resources'}, button);
+      } catch {}
+      location.assign(item.href);
+    });
+  });
+  let last = path(location);
+  const wake = () => { if (onBoard()) finish(); };
+  const watch = () => {
+    if (!root.isConnected) {
+      clearInterval(timer);
+      window.removeEventListener('pageshow', wake);
+      return;
+    }
+    const previous = last;
+    last = path(location);
+    if (previous !== base && onBoard()) finish();
+  };
+  const timer = setInterval(watch, 250);
+  window.addEventListener('pageshow', wake);
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, {once:true});
+})();
+</script>
