@@ -7,8 +7,9 @@
       "upstream_skill_sha256": "38dd381b30791037da9442895750a3d1f83ee8e7dc8da4b51c07363d3adec06a",
       "derivation": "Customer-pack routing and host-neutral checkpoint compatibility applied.",
       "vendored_files": {
-        "Skills/abm-strategist/SKILL.md": "cc6d74a9838a989e95e165be5ec2438f2ccc4a6a45dffdd8ad8c2a83c65e729f",
-        "Skills/abm-strategist/agents/openai.yaml": "75611a32d01efe710fa42335e401e2da7854f15bc4591dd50f55bb604a4ab7a3"
+        "Skills/abm-strategist/SKILL.md": "7abdf57964d76975894ec948497f278655065a847f57faa711a54341cea49781",
+        "Skills/abm-strategist/agents/openai.yaml": "75611a32d01efe710fa42335e401e2da7854f15bc4591dd50f55bb604a4ab7a3",
+        "Skills/abm-strategist/references/builder-handoff-contract.md": "05a6715e29d87e2981ced4f3034c797cea4250bbc1bed79abf6f1ca6c763ad29"
       }
     },
     "brand-harvester": {
@@ -16,10 +17,10 @@
       "source_commit": "04d3482064a3ae8083af13ca4557dff515fc9ce1",
       "derivation": "Portable customer routing, fail-closed evidence, host-neutral paths, and public-network URL security applied.",
       "vendored_files": {
-        "Skills/brand-harvester/SKILL.md": "fceaad1ca1e6ea0943c2783dede8223bdffadb6dbef9b29742bbe504d078e2ff",
+        "Skills/brand-harvester/SKILL.md": "9ba0f3180daf87e8a5adf8b4a24a53e222831a1e2f22ea397ebf44749f2a0445",
         "Skills/brand-harvester/agents/openai.yaml": "4cae1f086b47f39a3b6e989e576f90cc10613e916d248d08eb064ba678219c52",
-        "Skills/brand-harvester/references/brand-harvest-cli.md": "af43990086d102f1f7da226e84e21c307d9701df97de55d5911f6355859e31fa",
-        "Skills/brand-harvester/scripts/brand_harvest.py": "9c20561947ad0d1e48ff8f52e07b7ec2896b591bf0bf28c3ddfe884f35745adb"
+        "Skills/brand-harvester/references/brand-harvest-cli.md": "799f9e0d047ef0f38c6d37b1b5eca17f79b675bc280568e9f91e70f78bbc979b",
+        "Skills/brand-harvester/scripts/brand_harvest.py": "b913321eff81a53ac1a36a7ec051ddb59209f24a022036a11f5676151a9b89f6"
       }
     },
     "demo-builder-public-quality-derivative": {
@@ -27,7 +28,7 @@
       "source_commit": "3c37cc8c4a6938fb7eaa76760e70d83252d1ccfd",
       "derivation": "Portable design DNA, experience shape, and QA gates distilled without internal board, tracker, account, or operator workflows.",
       "vendored_files": {
-        "Skills/folloze-board-quality-core/references/buyer-experience-quality-gates.md": "026f9760e1beb732dd0fbd8ed506eaa22f163bfe27ad5b15aa532b0908ec3410",
+        "Skills/folloze-board-quality-core/references/buyer-experience-quality-gates.md": "9b5452db62c60a82db22c0d9798cf263c6d0a4c81b9a1cb325c7b6bd29547fe6",
         "Skills/folloze-board-quality-core/references/experience-shapes.md": "c0a70f9ffc06f12667f5a63cab0572296aea707385a2fe1a4796699489e24bce",
         "Skills/folloze-board-quality-core/references/source-design-dna.md": "b5edecd94a1271f46caed026a529d1393224b45ae33af80dfa5f72741f64451e"
       }
@@ -57,9 +58,9 @@
       "vendored_files": {
         "Skills/Folloze-Webinar-Promotion-Page-Builder/SKILL.md": "dbcc1b829ce6f7d9bcb9552a0da25a1a28ce1b3f31e1ab7c282411399db5c10e",
         "Skills/Folloze-Webinar-Promotion-Page-Builder/agents/openai.yaml": "c24bccd1bb23c6088d6997988a5f3f4e6bb0314146aa159bb01acb0a0b44335d",
-        "Skills/folloze-board-quality-core/SKILL.md": "1c0cc998f0be80f8e55a8d6e9df187819a262a4282fe993ad146c202a746ae44",
-        "Skills/folloze-board-quality-core/agents/openai.yaml": "ca0aae8ea0a5bbadfd02f6e7f3c83565327bc6a22eff8e8e461d309dd47f9b4c",
-        "Skills/folloze-board-quality-core/references/mcp-publishing-preflight.md": "3062103379d33c62ad94c1de282f79f72643e3afa5cf6ec9b4177f515ad6779b",
+        "Skills/folloze-board-quality-core/SKILL.md": "52b1f4360b8e88edab02d72c86f5c2d997adfa6cedffb8ae978dfe72b309c07f",
+        "Skills/folloze-board-quality-core/agents/openai.yaml": "9e264480b79759a5b3e71cdfb73b72d71ee2acabeece5278d5ab0685e9d93b82",
+        "Skills/folloze-board-quality-core/references/mcp-publishing-preflight.md": "255f73aa1571584fdc98e5bf3fa9bfe4d5e6f562153186f6eb4cbd9cc3009380",
         "Skills/folloze-board-router/SKILL.md": "69b053636196d67c05a4690b971d6bbad6d40126515cb9f51cf7ea04c7408d8a",
         "Skills/folloze-board-router/agents/openai.yaml": "00734c6792515a8a35e5c02f23c21a0b8d3dae8be78d2716e28f8ac98a310318"
       }
@@ -94,8 +95,8 @@
       "base_commit": "0c48f5b",
       "derivation": "Public ROI calculator discovery, modeling, design, analytics, QA, and Folloze handoff workflow authored for customer use.",
       "vendored_files": {
-        "Skills/folloze-roi-calculator-builder/SKILL.md": "a581c2b20c9f6c913c8ab341152c1e5f545b46722b23fc7673dd542271d50c70",
-        "Skills/folloze-roi-calculator-builder/agents/openai.yaml": "0bc44b3fa9ecb2e7ceb94706ef09ed2988df569a6cfc495fc2277b964e095e7a",
+        "Skills/folloze-roi-calculator-builder/SKILL.md": "52a97a2cac2e9334fbca4dc897a18d6ee51ca4c22acac890cde8b315a3233da5",
+        "Skills/folloze-roi-calculator-builder/agents/openai.yaml": "01831c35e0fc8dcc7cb98c417e6d29115a0160d454e307ef3275ddca4ab4e826",
         "Skills/folloze-roi-calculator-builder/references/folloze-release-contract.md": "58757f77d5f757005aaf36040d60385907448c337ff09e3fd4151ea2a2bb2f19",
         "Skills/folloze-roi-calculator-builder/references/master-builder-prompt.md": "0f8b2903885328a451366d8e21607ff282325afb0748d0d33aabd3a0ed7a28f7"
       }
@@ -111,6 +112,35 @@
         "Skills/folloze-native-one-to-few-campaign-page/references/industry-account-rules.md": "48ee7e605bfba6b438057376178cbcbea6c9d82277c34406aef1360649a29562",
         "Skills/folloze-native-one-to-few-campaign-page/references/native-content-and-updates.md": "4b55890908384d2bde565f839a5abea6393b23e75906aeaddb0b30cc3f970834",
         "Skills/folloze-native-one-to-few-campaign-page/scripts/native_contract.py": "ddacc37a862d8284453705561f34df2154dd47e68ca69b302e9bbe236c0d29e0"
+      }
+    },
+    "native-content-lightbox": {
+      "derivation": "Portable same-board reader with client-side return handling and verified item links. No ingestion API or tenant configuration.",
+      "vendored_files": {
+        "Skills/folloze-native-content-lightbox/SKILL.md": "d2d6d31ad75b21ae08951555ede4e0d227e6ddcd3d95341cfb3c022476b80982",
+        "Skills/folloze-native-content-lightbox/agents/openai.yaml": "c3acc2ece519be510ecbc8b5db706fda9fe831e6a281297f8dcadf8488e7fba1",
+        "Skills/folloze-native-content-lightbox/assets/item.fragment.html": "41cafce3fb1d037afffcea56fd36390542ee9e5bf2706ed9733ac065399ec26b"
+      }
+    },
+    "account-board-extensions": {
+      "derivation": "Named-account review, copy, content access, responsive design, evidence examples and release checks.",
+      "vendored_files": {
+        "Skills/Folloze-One-To-One-Microsite-Builder/SKILL.md": "f66c9adafe77e4cd2d19b1b271bfad0b1c4033b3c111484548f81f81d71092c0",
+        "Skills/Folloze-One-To-One-Microsite-Builder/agents/openai.yaml": "e144ca9ccafb439903ffbba2d62fbcd9d29330117c464c7a15ffabf97e13b851",
+        "Skills/Folloze-One-To-One-Microsite-Builder/references/account-argument-evaluation.md": "c8527697810ff578f40822a944aaf9a6ab10b4cb902191de6ce1111da33959d9",
+        "Skills/Folloze-One-To-One-Microsite-Builder/references/account-experience-acceptance.md": "99016151b6176a2b9759365f9077524cdf7715f464d15c753d70fd908c9843d9",
+        "Skills/Folloze-One-To-One-Microsite-Builder/references/b2b-copy-and-journey.md": "ec4fb4660dc0b0d6e7898ab13bbcfaba9356363f379d5e4d9a531bea46a8d23d",
+        "Skills/Folloze-One-To-One-Microsite-Builder/references/personalized-not-creepy.md": "6af860d0a96ae4c595993e14375ef53074ac0ff6a93f0e0baa3c30fde76f79ff",
+        "Skills/folloze-board-quality-core/examples/benchmark-patterns.json": "314f4465dc8c5a3fc54f99c9c2cbcf34b55c0b6f239254df92dc774f255f18c2",
+        "Skills/folloze-board-quality-core/examples/experience-quality.json": "a969fe774209b8fca7f5fd298c13d69bf114308640f319725190288ef5a6b32f",
+        "Skills/folloze-board-quality-core/references/brand-fidelity-gate.md": "b5476f3ac85fd3e1b49853802266dadcf026518eda17e1abd36c621507835a6b",
+        "Skills/folloze-board-quality-core/references/component-recipes.md": "8afc649ede46952d54e9ca6cb1be054d5b4cdbaeae0be48531a33195e37ae106",
+        "Skills/folloze-board-quality-core/references/content-item-experience-contract.md": "24125d28752c5b542ca4989c6ceda11b27be19a366670b35c2c0fc49c6b96743",
+        "Skills/folloze-board-quality-core/references/defensive-layout.md": "4b29206c9b4ee23294603a0490a296fb65528ab0e1a67c0fe7fd879c6bec74d3",
+        "Skills/folloze-board-quality-core/references/demo-experience-improvements.md": "6071562c79a21d29057567c5eb476fb1a3b13ad826ec6422cd62765601f4ac72",
+        "Skills/folloze-board-quality-core/references/product-illustrations.md": "8f14bc6c9c2da0eafb7965cadd36323b1bdfbea83a899ee27a496fce8542f3e1",
+        "Skills/folloze-board-quality-core/references/visitor-overlay-policy.md": "041500e7ea62f6a361b6ca1f89bfdb67e0ab6841d1de2ba80bb3f00d7c6d1811",
+        "Skills/folloze-board-quality-core/scripts/experience_quality.py": "5e95a96a19a14e4ae482436213bb19c9d56bd70f313410182833854e72120d97"
       }
     }
   }

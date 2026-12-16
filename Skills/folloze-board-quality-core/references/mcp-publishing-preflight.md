@@ -16,6 +16,9 @@ Run this preflight only after the local source passes the buyer-experience quali
 - Confirm the theme mode required by the current guide and the user. Do not silently choose a company theme, no-theme mode, or stylesheet.
 - Confirm the local HTML path is the reviewed source of truth and contains the current required stylesheet or shell contract.
 - Confirm title, slug or vanity preference, visibility intent, and publish intent separately when those choices exist.
+- Confirm the board owner's visitor-overlay policy. Default to zero automatic overlays unless the owner explicitly opts in.
+- Prefer the current native organization, team, template, or board control for Qualified and other injected experiences. Preserve unrelated board settings and stop if the exact write contract cannot be verified.
+- Preserve required privacy and sign-in controls.
 
 ## Custom HTML Section Layout
 
@@ -34,7 +37,7 @@ Apply this gate when a custom HTML section is meant to fill the page. Intentiona
 3. Re-read the saved board through a safe MCP readback when available.
 4. Treat a returned edit URL as proof of save only. It is not proof of public deployment.
 5. Publish only when the user explicitly asked for publication and the environment supports it.
-6. Verify the public URL anonymously after publication, including identity, critical copy, CTA behavior, assets, responsive layout, and HTTP availability when practical.
+6. Verify the public URL anonymously after publication, including identity, critical copy, CTA behavior, assets, responsive layout, HTTP availability when practical, and the absence of delayed automatic visitor overlays.
 
 ## Report States Separately
 
@@ -48,6 +51,8 @@ Publishing state:
 - Public deployment requested:
 - Public URL:
 - Anonymous public verification:
+- Zero-automatic-overlay policy/readback:
+- Anonymous overlay-free runtime verification:
 - Custom HTML layout verification, if applicable:
 - Caveats:
 ```

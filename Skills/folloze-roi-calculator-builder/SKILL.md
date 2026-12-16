@@ -7,6 +7,8 @@ description: Build, revise, audit, or package a buyer-facing ROI or value calcul
 
 Create an evidence-backed decision tool, not a decorative lead form. Establish the economics first, obtain approval for the model, then design and build a source-branded interactive experience.
 
+Apply the [Content Item Experience Contract](../folloze-board-quality-core/references/content-item-experience-contract.md) to each added resource. Check the [visitor overlay policy](../folloze-board-quality-core/references/visitor-overlay-policy.md) in a fresh anonymous session.
+
 ## Choose The Operating Mode
 
 Use the narrowest mode that satisfies the request:

@@ -16,6 +16,10 @@ This skill is the Campaign Brief capability distributed on the Folloze MCP catal
 - After the brief and page structure are approved, hand off to `Folloze-One-To-One-Microsite-Builder` for a named account or `Folloze-Industry-Campaign-Page-Builder` for a one-to-few/account-cluster motion.
 - The downstream builder uses `$folloze-brand-kit` for a Folloze-owned page or `$brand-harvester` for an external-brand page, then applies `$folloze-board-quality-core`.
 
+## Existing builder handoffs
+
+When a complete brief or repair scope is already supplied, reuse it. Use [the builder handoff contract](references/builder-handoff-contract.md) to record custom HTML, template MCP or native traditional construction. Route native visitor personalization to `$folloze-native-one-to-few-campaign-page`. Follow the user's current authority for local work; do not reopen accepted checkpoints unless their material scope changes.
+
 ## Client Compatibility
 
 - Use the client's supported structured-question surface, regardless of its product-specific tool name.

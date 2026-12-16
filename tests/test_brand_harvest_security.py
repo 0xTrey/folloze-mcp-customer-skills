@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import socket
 import unittest
 from pathlib import Path
@@ -105,6 +106,58 @@ class BrandSourceUrlSecurityTests(unittest.TestCase):
                 {},
                 "https://redirect.example/capture",
             )
+
+    @mock.patch.object(socket, "create_connection")
+    @mock.patch.object(socket, "getaddrinfo")
+    def test_http_connection_uses_validated_ip_not_hostname(self, getaddrinfo: mock.Mock, connect: mock.Mock) -> None:
+        getaddrinfo.return_value = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 80))]
+        connection = brand_harvest.PinnedHTTPConnection("brand.example", timeout=2)
+        connection.connect()
+        connect.assert_called_once_with(("93.184.216.34", 80), timeout=2, source_address=None)
+
+    @mock.patch.object(socket, "create_connection")
+    @mock.patch.object(socket, "getaddrinfo")
+    def test_rebinding_to_private_ip_fails_before_connection(self, getaddrinfo: mock.Mock, connect: mock.Mock) -> None:
+        getaddrinfo.side_effect = [
+            [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))],
+            [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 443))],
+        ]
+        brand_harvest.validate_public_url("https://brand.example/", resolve_dns=True)
+        with self.assertRaises(ValueError):
+            brand_harvest.PinnedHTTPSConnection("brand.example", timeout=2).connect()
+        connect.assert_not_called()
+
+    @mock.patch.object(socket, "create_connection")
+    @mock.patch.object(socket, "getaddrinfo")
+    def test_https_preserves_host_for_tls_sni(self, getaddrinfo: mock.Mock, connect: mock.Mock) -> None:
+        getaddrinfo.return_value = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+        connection = brand_harvest.PinnedHTTPSConnection("brand.example", timeout=2)
+        context = mock.Mock()
+        connection._context = context
+        connection.connect()
+        connect.assert_called_once_with(("93.184.216.34", 443), timeout=2, source_address=None)
+        context.wrap_socket.assert_called_once_with(connect.return_value, server_hostname="brand.example")
+
+    def test_rejects_nonstandard_ports_and_https_downgrade(self) -> None:
+        with self.assertRaises(ValueError):
+            brand_harvest.validate_public_url("https://brand.example:8443/", resolve_dns=False)
+        handler = brand_harvest.SafeRedirectHandler()
+        public_dns = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 80))]
+        with mock.patch.object(socket, "getaddrinfo", return_value=public_dns):
+            with self.assertRaisesRegex(ValueError, "must stay on HTTPS"):
+                handler.redirect_request(
+                    brand_harvest.urllib.request.Request("https://brand.example/"),
+                    None, 302, "Found", {}, "http://brand.example/path",
+                )
+
+    def test_browser_capture_requires_operator_trusted_host(self) -> None:
+        with mock.patch.dict(os.environ, {"FOLLOZE_BRAND_TRUSTED_BROWSER_HOSTS": ""}):
+            with mock.patch.object(brand_harvest, "find_chrome") as find_chrome:
+                result = brand_harvest.devtools_harvest(
+                    "https://brand.example/", Path("/tmp/unused"), 2, False, 1000
+                )
+        self.assertEqual(result["status"], "skipped")
+        find_chrome.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "example_only": true,
+  "pages": [
+    {
+      "key": "campaign",
+      "kind": "campaign",
+      "mode": "html",
+      "decision": "Choose a useful next fundraising step",
+      "primary_action": "proof",
+      "composition": {
+        "opening": "offer",
+        "sequence": [
+          "offer",
+          "tool",
+          "result",
+          "proof"
+        ],
+        "proof": "campaign relevant evidence",
+        "interaction": "journey recommendation",
+        "next_action": "proof"
+      },
+      "sources": {
+        "approved": "https://example.com/approved-source"
+      },
+      "leading_item": "resource-campaign",
+      "content": [
+        {
+          "id": "resource-campaign",
+          "type": "pdf",
+          "source": "approved",
+          "takeaway": "Choose a useful next fundraising step",
+          "cover": "source-derived-cover",
+          "reader": "in_page_reader"
+        }
+      ],
+      "visuals": [
+        {
+          "source": "approved",
+          "purpose": "Explain choose a useful next fundraising step"
+        }
+      ],
+      "logos": [
+        {
+          "role": "vendor",
+          "source": "approved"
+        }
+      ],
+      "claims": [],
+      "brand_recipes": [
+        {
+          "family": "primary",
+          "source": "approved",
+          "source_values": {
+            "height": 45
+          },
+          "implemented_values": {
+            "height": 48
+          },
+          "adaptation": "Larger touch target; inspect actual runtime geometry"
+        }
+      ],
+      "release": {
+        "saved": false,
+        "published": false,
+        "anonymous": false,
+        "analytics": false
+      }
+    },
+    {
+      "key": "account",
+      "kind": "account",
+      "mode": "html",
+      "decision": "Understand the seller fit for this organization",
+      "primary_action": "conversation",
+      "composition": {
+        "opening": "account promise",
+        "sequence": [
+          "account promise",
+          "mechanism",
+          "proof",
+          "conversation"
+        ],
+        "proof": "account relevant evidence",
+        "interaction": "direct proof reader",
+        "next_action": "conversation"
+      },
+      "sources": {
+        "approved": "https://example.com/approved-source"
+      },
+      "leading_item": "resource-account",
+      "content": [
+        {
+          "id": "resource-account",
+          "type": "pdf",
+          "source": "approved",
+          "takeaway": "Understand the seller fit for this organization",
+          "cover": "source-derived-cover",
+          "reader": "in_page_reader"
+        }
+      ],
+      "visuals": [
+        {
+          "source": "approved",
+          "purpose": "Explain understand the seller fit for this organization"
+        }
+      ],
+      "logos": [
+        {
+          "role": "vendor",
+          "source": "approved"
+        }
+      ],
+      "claims": [],
+      "brand_recipes": [
+        {
+          "family": "primary",
+          "source": "approved",
+          "source_values": {
+            "height": 45
+          },
+          "implemented_values": {
+            "height": 48
+          },
+          "adaptation": "Larger touch target; inspect actual runtime geometry"
+        }
+      ],
+      "release": {
+        "saved": false,
+        "published": false,
+        "anonymous": false,
+        "analytics": false
+      },
+      "account_argument": {
+        "context": "Approved organization priority",
+        "mechanism": "Relevant seller workflow",
+        "outcome": "Simpler reporting",
+        "proof": "Approved case study",
+        "next_step": "Inspect the evidence",
+        "peer_rewrite": "Re-evaluate the priority, workflow and chosen proof for a peer"
+      }
+    },
+    {
+      "key": "event",
+      "kind": "event",
+      "mode": "html",
+      "decision": "Decide whether the dinner conversation is relevant",
+      "primary_action": "logistics",
+      "composition": {
+        "opening": "venue",
+        "sequence": [
+          "venue",
+          "host",
+          "discussion",
+          "logistics"
+        ],
+        "proof": "event relevant evidence",
+        "interaction": "invitation preview",
+        "next_action": "logistics"
+      },
+      "sources": {
+        "approved": "https://example.com/approved-source"
+      },
+      "leading_item": "resource-event",
+      "content": [
+        {
+          "id": "resource-event",
+          "type": "pdf",
+          "source": "approved",
+          "takeaway": "Decide whether the dinner conversation is relevant",
+          "cover": "source-derived-cover",
+          "reader": "in_page_reader"
+        }
+      ],
+      "visuals": [
+        {
+          "source": "approved",
+          "purpose": "Explain decide whether the dinner conversation is relevant"
+        }
+      ],
+      "logos": [
+        {
+          "role": "vendor",
+          "source": "approved"
+        }
+      ],
+      "claims": [],
+      "brand_recipes": [
+        {
+          "family": "primary",
+          "source": "approved",
+          "source_values": {
+            "height": 45
+          },
+          "implemented_values": {
+            "height": 48
+          },
+          "adaptation": "Larger touch target; inspect actual runtime geometry"
+        }
+      ],
+      "release": {
+        "saved": false,
+        "published": false,
+        "anonymous": false,
+        "analytics": false
+      },
+      "event": {
+        "lifecycle": "concept",
+        "presentation": "finished_mock_invitation",
+        "fiction_ledger": "research/mock-dinner-facts.json",
+        "mock_brief_source": "approved",
+        "submits": false,
+        "calendar_enabled": true,
+        "facts": {
+          "date": {
+            "status": "proposed",
+            "source": "approved"
+          },
+          "start": {
+            "status": "proposed",
+            "source": "approved"
+          },
+          "end": {
+            "status": "proposed",
+            "source": "approved"
+          },
+          "time_zone": {
+            "status": "proposed",
+            "source": "approved"
+          },
+          "venue": {
+            "status": "confirmed",
+            "source": "approved"
+          }
+        }
+      }
+    },
+    {
+      "key": "industry",
+      "kind": "industry",
+      "mode": "native",
+      "decision": "Explore an industry-specific workflow",
+      "primary_action": "resources",
+      "composition": {
+        "opening": "industry hero",
+        "sequence": [
+          "industry hero",
+          "values",
+          "leading",
+          "workflow",
+          "resources"
+        ],
+        "proof": "industry relevant evidence",
+        "interaction": "native recognition",
+        "next_action": "resources"
+      },
+      "sources": {
+        "approved": "https://example.com/approved-source"
+      },
+      "leading_item": "resource-industry",
+      "content": [
+        {
+          "id": "resource-industry",
+          "type": "pdf",
+          "source": "approved",
+          "takeaway": "Explore an industry-specific workflow",
+          "cover": "source-derived-cover",
+          "reader": "native"
+        }
+      ],
+      "visuals": [
+        {
+          "source": "approved",
+          "purpose": "Explain explore an industry-specific workflow"
+        }
+      ],
+      "logos": [
+        {
+          "role": "vendor",
+          "source": "approved"
+        }
+      ],
+      "claims": [],
+      "brand_recipes": [
+        {
+          "family": "primary",
+          "source": "approved",
+          "source_values": {
+            "height": 45
+          },
+          "implemented_values": {
+            "height": 48
+          },
+          "adaptation": "Larger touch target; inspect actual runtime geometry"
+        }
+      ],
+      "release": {
+        "saved": false,
+        "published": false,
+        "anonymous": false,
+        "analytics": false
+      },
+      "demonstrates_native_personalization": true
+    }
+  ]
+}

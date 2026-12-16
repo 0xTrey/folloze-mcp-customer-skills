@@ -1,0 +1,4 @@
+interface:
+  display_name: "Folloze Native Content Lightbox"
+  short_description: "Open verified Folloze items in the board viewer"
+  default_prompt: "Use $folloze-native-content-lightbox to connect verified board items and test the return to the original card."

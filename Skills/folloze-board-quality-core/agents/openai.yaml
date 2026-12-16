@@ -1,4 +1,4 @@
 interface:
   display_name: "Folloze Board Quality Core"
   short_description: "Shared public-safe production, QA, analytics, and MCP preflight gates"
-  default_prompt: "Use $folloze-board-quality-core after $folloze-board-router to choose an experience shape, enforce source and proof discipline, render and inspect desktop/mobile, validate interactions and analytics, and run a current MCP preflight before any save or publish."
+  default_prompt: "Use $folloze-board-quality-core after $folloze-board-router to choose an experience shape, enforce source and proof discipline, apply defensive layout checks, preserve native theme routing with $folloze-theme-builder where applicable, check the visitor overlay policy and native item behavior, use the product-illustration contract only for an in-scope asset, render and inspect desktop/mobile, validate interactions and analytics, and run a current MCP preflight before any save or publish."

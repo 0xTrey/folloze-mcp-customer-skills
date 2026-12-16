@@ -28,6 +28,8 @@ REQUIRED_BRAND_FILES = {
     "scripts/brand_harvest.py",
 }
 REQUIRED_QUALITY_FILES = {
+    "references/content-item-experience-contract.md",
+    "references/visitor-overlay-policy.md",
     "SKILL.md",
     "agents/openai.yaml",
     "references/source-design-dna.md",
@@ -36,6 +38,10 @@ REQUIRED_QUALITY_FILES = {
     "references/mcp-publishing-preflight.md",
 }
 LOCK_COMPLETE_SKILLS = {
+    "folloze-native-content-lightbox",
+    "Folloze-One-To-One-Microsite-Builder",
+    "abm-strategist",
+    "brand-harvester",
     "folloze-native-one-to-few-campaign-page",
     "folloze-board-router",
     "folloze-board-quality-core",
@@ -110,8 +116,8 @@ def main() -> int:
 
     if set(manifest.get("required_foundations", [])) != REQUIRED_CORE:
         errors.append(f"manifest required_foundations must be exactly {sorted(REQUIRED_CORE)}")
-    if manifest.get("bundle_version") != "3.2.1":
-        errors.append("manifest bundle_version must be 3.2.1")
+    if manifest.get("bundle_version") != "3.3.0":
+        errors.append("manifest bundle_version must be 3.3.0")
 
     locked_paths: set[str] = set()
     for source_name, source in source_lock.get("sources", {}).items():
